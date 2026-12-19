@@ -16,51 +16,58 @@
 @media(max-width:390px){.download-options{grid-template-columns:1fr}.compare{height:260px}.hero h1{font-size:47px}}
 
 
-/* Layout hardening: prevent any section or media from widening the viewport. */
-html, body { width:100%; max-width:100%; overflow-x:clip; }
-body { min-width:0; }
-main, header, footer, section, .wrap, .hero, .intro-grid, .download-inner, .feature-grid { min-width:0; max-width:100%; }
+/* Responsive viewport and overflow protection */
+html, body { width:100%; max-width:100%; }
+html { overflow-x: clip; }
+body { overflow-x: clip; }
+*, *::before, *::after { min-width:0; }
 img, svg, video, canvas { max-width:100%; }
-.hero-copy, .hero-art, .intro-grid > *, .download-inner > *, .feature-card { min-width:0; }
-.nav { min-width:0; }
-
-/* A single aligned before/after comparison surface. Both screenshots share
-   the exact same frame; only the top image is clipped as the handle moves. */
-.compare { position:relative; width:100%; max-width:100%; overflow:hidden; isolation:isolate; touch-action:pan-y; }
-.compare-base, .compare-overlay, .compare-overlay img { position:absolute; inset:0; width:100%; height:100%; }
-.compare-base, .compare-overlay img { display:block; object-fit:contain; object-position:center; }
-.compare-overlay { inset:0; width:100%; overflow:hidden; z-index:2; clip-path:inset(0 calc(100% - var(--split)) 0 0); }
-.compare-overlay img { width:100%; height:100%; }
-.compare-divider { position:absolute; z-index:3; top:0; bottom:0; left:var(--split); width:2px; background:var(--blue); transform:translateX(-1px); pointer-events:none; }
-.compare input[type="range"] { position:absolute; z-index:5; inset:0; width:100%; height:100%; margin:0; padding:0; opacity:1; appearance:none; -webkit-appearance:none; background:transparent; cursor:ew-resize; direction:ltr; outline:none; }
-.compare input[type="range"]::-webkit-slider-runnable-track { height:100%; background:transparent; }
-.compare input[type="range"]::-moz-range-track { height:100%; background:transparent; }
-.compare input[type="range"]::-webkit-slider-thumb { -webkit-appearance:none; appearance:none; width:46px; height:46px; margin-top:0; border:3px solid #00111f; border-radius:50%; background:var(--blue); box-shadow:0 3px 18px #0009; cursor:ew-resize; }
-
-.compare input[type="range"]::-moz-range-thumb { width:40px; height:40px; border:3px solid #00111f; border-radius:50%; background:var(--blue); box-shadow:0 3px 18px #0009; cursor:ew-resize; }
-.compare input[type="range"]:focus-visible::-webkit-slider-thumb { outline:3px solid #e8f6ff; outline-offset:3px; }
-.compare input[type="range"]:focus-visible::-moz-range-thumb { outline:3px solid #e8f6ff; outline-offset:3px; }
-
-/* FAQ */
-.faq-section { background:linear-gradient(180deg,#041a2a,#061d2e); border-top:1px solid var(--line); }
-.faq-list { max-width:900px; margin:0 auto; border-top:1px solid var(--line); }
-.faq-item { border-bottom:1px solid var(--line); padding:0 4px; }
-.faq-item summary { list-style:none; display:flex; align-items:center; justify-content:space-between; gap:20px; padding:20px 4px; cursor:pointer; font-size:14px; font-weight:700; }
+.hero-copy, .hero-art, .intro-grid > *, .download-inner > *, .section-heading > * { min-width:0; }
+.hero-art { max-width:100%; }
+.float-chip { max-width:calc(100% - 12px); white-space:normal; }
+.nav { flex-wrap:wrap; }
+.compare { width:100%; max-width:100%; }
+.compare-image { min-width:0; }
+.compare-image img { width:min(1160px, calc(100vw - 48px)); max-width:none; }
+.compare-image.before img { width:min(1160px, calc(100vw - 48px)); max-width:none; }
+.compare-line { width:0; border-left:2px solid var(--blue); }
+.compare-handle {
+  position:absolute; left:0; top:50%; transform:translate(-50%,-50%);
+  display:block; width:48px; height:48px; border-radius:50%;
+  border:3px solid #d9f1ff; background:#00111f;
+  box-shadow:0 4px 18px #0009, 0 0 0 4px rgba(49,169,255,.2);
+  overflow:hidden;
+}
+.compare-handle::before, .compare-handle::after {
+  content:""; position:absolute; top:0; bottom:0; width:50%;
+  background-repeat:no-repeat; background-size:cover;
+}
+.compare-handle::before {
+  left:0; background-image:url("https://gustren.ir/images/Picsart_26-12-19_11-29-02-034.jpg");
+  background-position:center;
+}
+.compare-handle::after {
+  right:0; background-image:url("https://gustren.ir/images/Picsart_26-12-19_11-26-53-905.jpg");
+  background-position:center;
+}
+.compare input { touch-action:pan-y; }
+.faq-section { background:linear-gradient(180deg,rgba(7,29,46,.45),rgba(4,21,35,.8)); border-top:1px solid var(--line); }
+.faq-list { display:grid; gap:12px; max-width:900px; margin-inline:auto; }
+.faq-item { border:1px solid var(--line); border-radius:12px; background:linear-gradient(145deg,#0a263b,#061a2a); overflow:hidden; }
+.faq-item summary { list-style:none; cursor:pointer; padding:19px 22px; font-size:14px; font-weight:700; position:relative; padding-left:55px; }
 .faq-item summary::-webkit-details-marker { display:none; }
-.faq-item summary i { flex:0 0 30px; width:30px; height:30px; display:grid; place-items:center; border:1px solid rgba(49,169,255,.3); border-radius:50%; color:var(--blue); font-style:normal; font-size:20px; transition:transform .2s,background .2s; }
-.faq-item[open] summary i { transform:rotate(45deg); background:rgba(49,169,255,.1); }
-.faq-item p { color:#9fb5c5; font-size:12px; line-height:2.35; margin:0; padding:0 4px 22px; max-width:780px; }
-
-/* The footer is intentionally image-only. */
-.footer { background:#000; border-top:1px solid #111; padding:20px 16px; }
-.footer-inner { width:100%; min-height:72px; display:flex; align-items:center; justify-content:center; }
-.footer-inner img { display:block; width:auto; height:auto; max-width:min(100%,360px); max-height:105px; object-fit:contain; margin:0 auto; }
-
-@media (max-width:620px) {
-  .compare { height:310px; }
-  .compare-base, .compare-overlay img { object-fit:contain; }
-  .compare input[type="range"]::-webkit-slider-thumb { width:40px; height:40px; }
-  .compare input[type="range"]::-moz-range-thumb { width:34px; height:34px; }
-  .faq-item summary { font-size:12px; }
-  .faq-item p { font-size:11px; }
+.faq-item summary::after { content:"+"; position:absolute; left:20px; top:50%; transform:translateY(-50%); color:var(--blue); font:24px Arial; }
+.faq-item[open] summary::after { content:"−"; }
+.faq-item p { color:#a7bac8; font-size:12px; line-height:2.2; margin:0; padding:0 22px 20px; }
+.footer { padding:18px 0; background:#000; }
+.footer-inner { width:100%; display:flex; justify-content:center; align-items:center; }
+.footer-inner img { display:block; width:auto; max-width:min(100%,230px); max-height:72px; object-fit:contain; }
+@media(max-width:620px) {
+  .wrap { width:calc(100% - 34px); }
+  .compare-image img, .compare-image.before img { width:calc(100vw - 34px); }
+  .compare-handle { width:44px; height:44px; }
+  .faq-item summary { font-size:12px; padding:16px 16px 16px 46px; }
+  .faq-item summary::after { left:15px; }
+  .faq-item p { padding:0 16px 17px; }
+  .nav { max-width:100%; }
 }
