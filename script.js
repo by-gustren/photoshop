@@ -1,7 +1,12 @@
-const compare = document.getElementById('compare');
 const range = document.getElementById('compareRange');
+const before = document.getElementById('beforeLayer');
+const line = document.getElementById('compareLine');
+
 function updateCompare(value) {
-  compare.style.setProperty('--split', `${value}%`);
+  const position = Math.max(0, Math.min(100, Number(value)));
+  before.style.width = position + '%';
+  line.style.left = position + '%';
+  range.setAttribute('aria-valuenow', String(position));
 }
 range.addEventListener('input', event => updateCompare(event.target.value));
 updateCompare(range.value);
@@ -16,14 +21,3 @@ nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
   nav.classList.remove('open');
   menuToggle.setAttribute('aria-expanded', 'false');
 }));
-
-// Keep FAQ behavior native and allow only one answer to stay open at a time.
-document.querySelectorAll('.faq-item').forEach(item => {
-  item.addEventListener('toggle', () => {
-    if (item.open) {
-      document.querySelectorAll('.faq-item').forEach(other => {
-        if (other !== item) other.open = false;
-      });
-    }
-  });
-});
