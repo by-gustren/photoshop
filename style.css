@@ -71,3 +71,20 @@ img, svg, video, canvas { max-width:100%; }
   .faq-item p { padding:0 16px 17px; }
   .nav { max-width:100%; }
 }
+
+
+/* Final brand mark: intentionally small, centered, and isolated from layout width. */
+.footer { padding:12px 0; overflow:hidden; }
+.footer-inner { width:100%; max-width:100%; min-height:42px; margin:0 auto; display:flex; justify-content:center; align-items:center; overflow:hidden; }
+.footer-inner img { width:52px; height:32px; max-width:52px; max-height:32px; object-fit:contain; flex:0 0 auto; }
+/* Consistent, real vector icons. */
+.menu-toggle svg, .icon-inline svg, .note-icon svg, .mock-image svg, .feature-symbol svg, .download-icon svg, .download-link svg, .float-chip svg { width:1em; height:1em; display:block; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+.menu-toggle svg { width:22px; height:22px; }
+.icon-inline { display:inline-flex; vertical-align:middle; align-items:center; justify-content:center; }
+.icon-inline svg { width:15px; height:15px; }
+.note-icon svg { width:19px; height:19px; }
+.mock-image svg { width:34px; height:34px; }
+.feature-symbol svg { width:30px; height:30px; }
+.download-icon svg { width:22px; height:22px; }
+.download-link svg { width:16px; height:16px; }
+.float-chip svg { width:16px; height:16px; }
