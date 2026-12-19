@@ -17,7 +17,7 @@
       <span>جزوه‌ی فتوشاپ</span>
     </a>
     <nav class="nav" id="nav">
-      <a href="#about">معرفی</a><a href="#preview">پیش‌نمایش</a><a href="#gallery">گالری سوژه‌ها</a><a href="#faq">سؤالات متداول</a><a href="#support">پشتیبانی</a>
+      <a href="#about">معرفی</a><a href="#preview">پیش‌نمایش</a><a href="#gallery">گالری سوژه‌ها</a><a href="#support">پشتیبانی</a><a href="#faq">سؤالات متداول</a>
     </nav>
     <a class="nav-download" href="#download">دریافت اپلیکیشن <span>↙</span></a>
     <button class="menu-toggle" id="menuToggle" aria-label="باز کردن منو" aria-expanded="false">☰</button>
@@ -43,7 +43,7 @@
             <div class="ps-mark">Ps</div>
             <div class="mock-lines"><i></i><i></i><i></i></div>
             <div class="mock-card"><div class="mock-image"><span>✦</span></div><div><b>آموزش تصویری</b><small>تکنیک‌ها و نکته‌ها</small></div></div>
-            <div class="mock-card second"><div class="mock-image"><span>◈</span></div><div><b>تمرین کاربردی</b><small>قدم به قدم تا نتیجه</small></div></div>
+            <div class="mock-card second"><div class="mock-image"><span>◈</span></div><div><b>گالری تصاویر برای سوژه‌ها</b><small>تصاویر مناسب برای تمرین</small></div></div>
           </div>
         </div>
         <div class="float-chip chip-top">آموزش + تمرین</div>
@@ -63,12 +63,12 @@
     <section class="preview-section section" id="preview">
       <div class="wrap">
         <div class="section-heading"><div><div class="section-kicker">02 / داخل جزوه</div><h2>قبل و بعدِ یادگیری</h2></div><p>مقایسه‌ی نمای جزوه پیش از خرید و پس از دسترسی به محتوای آموزشی.</p></div>
-        <div class="compare" id="compare" style="--split:50%">
-          <img class="compare-base" src="https://gustren.ir/images/Picsart_26-12-19_11-26-53-905.jpg" alt="نمای جزوه پس از خرید">
-          <div class="compare-overlay" id="beforeLayer"><img src="https://gustren.ir/images/Picsart_26-12-19_11-29-02-034.jpg" alt="نمای جزوه پیش از خرید"></div>
+        <div class="compare" id="compare">
+          <div class="compare-image after"><img src="https://gustren.ir/images/Picsart_26-12-19_11-26-53-905.jpg" alt="نمای جزوه پس از خرید"></div>
+          <div class="compare-image before" id="beforeLayer"><img src="https://gustren.ir/images/Picsart_26-12-19_11-29-02-034.jpg" alt="نمای جزوه پیش از خرید"></div>
           <div class="compare-label label-before">قبل از خرید</div><div class="compare-label label-after">بعد از خرید</div>
-          <div class="compare-divider" aria-hidden="true"></div>
-          <input id="compareRange" type="range" min="0" max="100" value="50" aria-label="مقایسه‌ی قبل و بعد از خرید">
+          <div class="compare-line" id="compareLine"><span class="compare-handle" aria-hidden="true"></span></div>
+          <input id="compareRange" type="range" min="0" max="100" value="50" aria-label="میزان نمایش تصویر قبل و بعد">
         </div>
         <div class="compare-hint"><span>← قبل از خرید</span><span>برای مقایسه، دستگیره را جابه‌جا کن</span><span>بعد از خرید →</span></div>
       </div>
@@ -83,21 +83,38 @@
       </div>
     </section>
 
+
+
     <section class="faq-section section" id="faq">
       <div class="wrap">
-        <div class="section-heading"><div><div class="section-kicker">04 / راهنمای خرید و استفاده</div><h2>سؤالات متداول</h2></div><p>پاسخ چند سؤال رایج درباره‌ی خرید، فعال‌سازی و امکانات جزوه.</p></div>
+        <div class="section-heading">
+          <div><div class="section-kicker">04 / راهنمای خرید و استفاده</div><h2>سؤالات متداول</h2></div>
+          <p>پاسخ پرسش‌های رایج درباره‌ی خرید، فعال‌سازی و امکانات جزوه.</p>
+        </div>
         <div class="faq-list">
-          <details class="faq-item" open><summary><span>مدت زمان استفاده از جزوه چقدر است؟</span><i>+</i></summary><p>مدت زمان استفاده از جزوه به محض خرید، نامحدود می‌باشد. شما با یک‌بار خرید می‌توانید تا پایان سال تحصیلی از آن استفاده کنید.</p></details>
-          <details class="faq-item"><summary><span>نحوه فعال‌سازی جزوه چگونه است؟</span><i>+</i></summary><p>به محض خرید جزوه‌ی فتوشاپ، به‌صورت خودکار جزوه برای شما همان موقع فعال خواهد شد.</p></details>
-          <details class="faq-item"><summary><span>در فرایند پرداخت به مشکل برخورده‌ام. چه‌کار کنم؟</span><i>+</i></summary><p>اگر از حساب شما مبلغی کسر شده باشد، با پشتیبانی در ارتباط باشید تا به انتخاب خودتان مبلغ برگردانده شود یا جزوه به‌صورت دستی فعال شود. اما در صورت عدم کسر مبلغ، بسته به نوع پیغام خطا مجدداً اقدام به پرداخت کنید.</p></details>
-          <details class="faq-item"><summary><span>امکانات جزوه چیست؟</span><i>+</i></summary><p>جزوه‌ی فتوشاپ امکاناتی مانند مطالعه در تم روز و شب، ادامه از محدوده‌ای که قبلاً آن را خوانده‌اید، ذخیره کردن دروس، جست‌وجوی دروس و... دارد.</p></details>
+          <details class="faq-item">
+            <summary>مدت زمان استفاده از جزوه چقدر است؟</summary>
+            <p>مدت زمان استفاده از جزوه به محض خرید، نامحدود می‌باشد. شما با یک‌بار خرید می‌توانید تا پایان سال تحصیلی از آن استفاده کنید.</p>
+          </details>
+          <details class="faq-item">
+            <summary>نحوه فعال‌سازی جزوه چگونه است؟</summary>
+            <p>به محض خرید جزوه‌ی فتوشاپ، به صورت خودکار جزوه برای شما همان موقع فعال خواهد شد.</p>
+          </details>
+          <details class="faq-item">
+            <summary>در فرایند پرداخت به مشکل برخورده‌ام. چه‌کار کنم؟</summary>
+            <p>اگر از حساب شما مبلغی کسر شده باشد، با پشتیبانی در ارتباط باشید تا به انتخاب خودتان مبلغ برگردانده شود یا جزوه به‌صورت دستی فعال شود. اما در صورت کسر نشدن مبلغ، بسته به نوع پیام خطا مجدداً برای پرداخت اقدام کنید.</p>
+          </details>
+          <details class="faq-item">
+            <summary>امکانات جزوه چیست؟</summary>
+            <p>جزوه‌ی فتوشاپ امکاناتی مانند مطالعه در تم روز و شب، ادامه از محدوده‌ای که قبلاً آن را خوانده‌اید، ذخیره کردن درس‌ها، جست‌وجوی درس‌ها و... دارد.</p>
+          </details>
         </div>
       </div>
     </section>
 
     <section class="download-section section" id="download">
       <div class="wrap download-inner">
-        <div class="download-copy"><div class="section-kicker">04 / دریافت اپلیکیشن</div><h2>شروع یادگیری<br><span>از همین‌جا.</span></h2><p>نسخه‌ی متناسب با اندروید دستگاهت را انتخاب و دریافت کن.</p><div class="download-warning">نسخه‌ی مناسب سیستم‌عاملت را انتخاب کن تا نصب بدون دردسر انجام شود.</div></div>
+        <div class="download-copy"><div class="section-kicker">05 / دریافت اپلیکیشن</div><h2>شروع یادگیری<br><span>از همین‌جا.</span></h2><p>نسخه‌ی متناسب با اندروید دستگاهت را انتخاب و دریافت کن.</p><div class="download-warning">نسخه‌ی مناسب سیستم‌عاملت را انتخاب کن تا نصب بدون دردسر انجام شود.</div></div>
         <div class="download-options">
           <a class="download-card" href="https://gustren.ir/ups/NotePhotoshop_new.apk" download><div class="download-card-top"><span class="download-icon">↧</span><span class="version">نسخه‌ی جدید</span></div><h3>اندروید ۱۲ به بالا</h3><p>برای دستگاه‌هایی با Android 12 و نسخه‌های جدیدتر</p><div class="download-link">دانلود نسخه‌ی جدید <b>←</b></div></a>
           <a class="download-card muted" href="https://gustren.ir/ups/NotePhotoshop_old.apk" download><div class="download-card-top"><span class="download-icon">↧</span><span class="version">نسخه‌ی قدیمی</span></div><h3>اندروید پایین‌تر از ۱۲</h3><p>برای دستگاه‌هایی با نسخه‌های قدیمی‌تر اندروید</p><div class="download-link">دانلود نسخه‌ی قدیمی <b>←</b></div></a>
@@ -108,10 +125,12 @@
 
   <footer class="footer">
     <div class="footer-inner">
-      <img src="https://gustren.ir/images/IMG_20261219_114116_685.png" alt="" aria-hidden="true">
+      <img src="https://gustren.ir/images/IMG_20261219_114116_685.png" alt="نشان پایانی جزوه فتوشاپ">
     </div>
   </footer>
   <script src="script.js"></script>
-  <script type="text/javascript"> !function(){var i="vf418E",d=document,g=d.createElement("script"),s="https://www.goftino.com/widget/"+i,l=localStorage.getItem("goftino_"+i);g.type="text/javascript",g.async=!0,g.src=l?s+"?o="+l:s;d.getElementsByTagName("head")[0].appendChild(g);}(); </script>
+  <script type="text/javascript">
+    !function(){var i="vf418E",d=document,g=d.createElement("script"),s="https://www.goftino.com/widget/"+i,l=localStorage.getItem("goftino_"+i);g.type="text/javascript";g.async=!0;g.src=l?s+"?o="+l:s;d.getElementsByTagName("head")[0].appendChild(g);}();
+  </script>
 </body>
 </html>
